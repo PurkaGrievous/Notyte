@@ -10,6 +10,7 @@ from PySide6.QtWidgets import (
     QWidget,
     QLabel,
     QPushButton,
+    QButtonGroup,
     QVBoxLayout,
     QHBoxLayout,
     QLineEdit,
@@ -23,7 +24,7 @@ class BackgroundWidget(QWidget):
 
         self.background = QPixmap("background_image.png")
 
-    def paintEvent(self, event):
+    def paintEvent(self, event): 
         painter = QPainter(self)
 
         painter.drawPixmap(
@@ -53,15 +54,27 @@ class NotyteWindow(QMainWindow):
         central_widget.setObjectName("central_widget")
 
         main_layout = QHBoxLayout(central_widget)
+        main_layout.setContentsMargins(0, 0, 0, 0)
+        main_layout.setSpacing(0)
 
         # ==========================================
         # 3. SIDEBAR
         # ==========================================
 
         sidebar = QWidget()
+        sidebar.setObjectName("sidebar")
         sidebar.setFixedWidth(220)
 
         sidebar_layout = QVBoxLayout(sidebar)
+        sidebar_separator = QFrame()
+        sidebar_separator.setFixedWidth(1)
+        sidebar_separator.setStyleSheet("""
+            QFrame {
+                background-color: #333451;
+                border: none;
+            }
+        """)
+        sidebar_layout.setContentsMargins(9, 15, 9, 9)
 
         # ==========================================
         # 4. HEADER
@@ -69,7 +82,7 @@ class NotyteWindow(QMainWindow):
 
         header = QWidget()
         header_layout = QHBoxLayout(header)
-        header_layout.setContentsMargins(15, 15, 15, 15)
+        header_layout.setContentsMargins(40, 23, 15, 15)
         search_box = QFrame()
         search_box.setObjectName("search_box")
         search_box.setFixedHeight(46)
@@ -81,7 +94,7 @@ class NotyteWindow(QMainWindow):
 
         search_icon = QLabel()
         search_pixmap = QPixmap("search.png").scaled(
-            16, 16,
+            22, 22,
             Qt.AspectRatioMode.KeepAspectRatio,
             Qt.TransformationMode.SmoothTransformation
         )
@@ -142,21 +155,20 @@ class NotyteWindow(QMainWindow):
         right_layout.addWidget(main_content)
 
         # --- Przyciski nawigacji ---
-        logo_title = QLabel("Notyte")
-        logo_box = QWidget()
-        logo_layout = QHBoxLayout(logo_box)
-        logo_img = QPixmap("logo.png")
-        logo_img = logo_img.scaled(
-            40, 40,
-            Qt.AspectRatioMode.KeepAspectRatio,
-            Qt.TransformationMode.SmoothTransformation
-        )
+        logo_img = QPixmap("notyte_full_logo.png")
 
         logo_label = QLabel()
-        logo_label.setPixmap(logo_img)
+        logo_label.setPixmap(
+            logo_img.scaled(
+                190, 70,
+                Qt.AspectRatioMode.KeepAspectRatio,
+                Qt.TransformationMode.SmoothTransformation
+            )
+        )
 
-        logo_layout.addWidget(logo_label)
-        logo_layout.addWidget(logo_title)
+        
+
+        logo_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
         separator = QFrame()
         separator.setFrameShape(QFrame.Shape.HLine)
@@ -181,9 +193,24 @@ class NotyteWindow(QMainWindow):
             completed_button,
             settings_button,
         ]:
+            button.setObjectName("sidebar_button")
+            button.setCheckable(True)
             button.setCursor(Qt.CursorShape.PointingHandCursor)
 
-        sidebar_layout.addWidget(logo_box)
+        navigation_group = QButtonGroup(self)
+        navigation_group.setExclusive(True)
+        for button in [
+            library_button,
+            backlog_button,
+            playing_button,
+            completed_button,
+            settings_button,
+        ]:
+            navigation_group.addButton(button)
+        library_button.setChecked(True)
+
+        sidebar_layout.addWidget(logo_label)
+        sidebar_layout.addSpacing(25)
         sidebar_layout.addWidget(library_button)
         sidebar_layout.addWidget(backlog_button)
         sidebar_layout.addWidget(playing_button)
@@ -216,6 +243,7 @@ class NotyteWindow(QMainWindow):
         # ==========================================
 
         main_layout.addWidget(sidebar)
+        main_layout.addWidget(sidebar_separator)
         main_layout.addWidget(right_panel)
 
         # ==========================================
@@ -227,16 +255,33 @@ class NotyteWindow(QMainWindow):
                 color: white;
             }
 
-            QPushButton {
-                background-color: #292B4A;
-                color: #F4F2FF;
-                border: 1px solid #333451;
-                border-radius: 8px;
-                padding: 12px;
+            #sidebar {
+                background-color: #11132B;
             }
 
-            QPushButton:hover {
-                background-color: #6D4AFF;
+            QPushButton#sidebar_button {
+                background-color: transparent;
+                color: #B8B8D4;
+                border: none;
+                border-radius: 8px;
+                padding: 8px 12px;
+                text-align: left;
+                font-size: 12px;
+                min-height: 20px;
+            }
+
+            QPushButton#sidebar_button:hover {
+                background-color: #20223B;
+                color: #F4F2FF;
+            }
+
+            QPushButton#sidebar_button:checked {
+                background-color: #45349B;
+                color: #F4F2FF;
+            }
+
+            QPushButton#sidebar_button:checked:hover {
+                background-color: #5140A8;
             }
 
             #central_widget {
