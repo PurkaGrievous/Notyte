@@ -1,5 +1,5 @@
-
 import sys
+from pathlib import Path
 
 from PySide6.QtGui import QIcon, QPixmap, QPainter
 from PySide6.QtCore import Qt
@@ -17,20 +17,25 @@ from PySide6.QtWidgets import (
     QFrame,
 )
 
+# Bazowa ścieżka do folderu z obrazkami
+BASE_DIR = Path(__file__).resolve().parent
+IMAGES_DIR = BASE_DIR / "assets" / "images"
+
 
 class BackgroundWidget(QWidget):
     def __init__(self):
         super().__init__()
 
-        self.background = QPixmap("background_image.png")
+        self.background = QPixmap(str(IMAGES_DIR / "background_image.png"))
 
-    def paintEvent(self, event): 
+    def paintEvent(self, event):
         painter = QPainter(self)
 
         painter.drawPixmap(
             self.rect(),
             self.background
         )
+
 
 class NotyteWindow(QMainWindow):
     def __init__(self):
@@ -42,7 +47,7 @@ class NotyteWindow(QMainWindow):
 
         self.setWindowTitle("Notyte")
         self.resize(1100, 700)
-        self.setWindowIcon(QIcon("logo.png"))
+        self.setWindowIcon(QIcon(str(IMAGES_DIR / "logo.png")))
         self.setMinimumSize(900, 600)
 
         # ==========================================
@@ -93,7 +98,7 @@ class NotyteWindow(QMainWindow):
         search_layout.setSpacing(6)
 
         search_icon = QLabel()
-        search_pixmap = QPixmap("search.png").scaled(
+        search_pixmap = QPixmap(str(IMAGES_DIR / "search.png")).scaled(
             22, 22,
             Qt.AspectRatioMode.KeepAspectRatio,
             Qt.TransformationMode.SmoothTransformation
@@ -119,7 +124,7 @@ class NotyteWindow(QMainWindow):
                 border: none;
                 padding: 8px 0px;
                 font-size: 14px;
-        }
+            }
         """)
 
         search_box.setStyleSheet("""
@@ -155,7 +160,7 @@ class NotyteWindow(QMainWindow):
         right_layout.addWidget(main_content)
 
         # --- Przyciski nawigacji ---
-        logo_img = QPixmap("notyte_full_logo.png")
+        logo_img = QPixmap(str(IMAGES_DIR / "notyte_full_logo.png"))
 
         logo_label = QLabel()
         logo_label.setPixmap(
@@ -165,8 +170,6 @@ class NotyteWindow(QMainWindow):
                 Qt.TransformationMode.SmoothTransformation
             )
         )
-
-        
 
         logo_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
@@ -179,7 +182,7 @@ class NotyteWindow(QMainWindow):
                 border: none;
             }
         """)
-        
+
         library_button = QPushButton("Library")
         backlog_button = QPushButton("Backlog")
         playing_button = QPushButton("Playing")
@@ -250,16 +253,18 @@ class NotyteWindow(QMainWindow):
         # 6. STYLE
         # ==========================================
 
-        self.setStyleSheet("""
-            QWidget {
+        bg_path = (IMAGES_DIR / "background_image.png").as_posix()
+
+        self.setStyleSheet(f"""
+            QWidget {{
                 color: white;
-            }
+            }}
 
-            #sidebar {
+            #sidebar {{
                 background-color: #11132B;
-            }
+            }}
 
-            QPushButton#sidebar_button {
+            QPushButton#sidebar_button {{
                 background-color: transparent;
                 color: #B8B8D4;
                 border: none;
@@ -268,27 +273,27 @@ class NotyteWindow(QMainWindow):
                 text-align: left;
                 font-size: 12px;
                 min-height: 20px;
-            }
+            }}
 
-            QPushButton#sidebar_button:hover {
+            QPushButton#sidebar_button:hover {{
                 background-color: #20223B;
                 color: #F4F2FF;
-            }
+            }}
 
-            QPushButton#sidebar_button:checked {
+            QPushButton#sidebar_button:checked {{
                 background-color: #45349B;
                 color: #F4F2FF;
-            }
+            }}
 
-            QPushButton#sidebar_button:checked:hover {
+            QPushButton#sidebar_button:checked:hover {{
                 background-color: #5140A8;
-            }
+            }}
 
-            #central_widget {
-                background-image: url("background_image.png");
+            #central_widget {{
+                background-image: url("{bg_path}");
                 background-repeat: no-repeat;
                 background-position: center;
-            }
+            }}
         """)
 
 
@@ -296,9 +301,10 @@ class NotyteWindow(QMainWindow):
 # 7. URUCHOMIENIE APLIKACJI
 # ==========================================
 
-app = QApplication(sys.argv)
+if __name__ == "__main__":
+    app = QApplication(sys.argv)
 
-window = NotyteWindow()
-window.show()
+    window = NotyteWindow()
+    window.show()
 
-sys.exit(app.exec())
+    sys.exit(app.exec())
