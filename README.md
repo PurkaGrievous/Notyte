@@ -6,7 +6,7 @@ The goal of this project is to create one place where I can organize my games, t
 
 ## Features
 
-### Planned
+### Planned (soon)
 - [ ] Add and remove games
 - [ ] Organize games by status (Backlog, Playing, Completed)
 - [ ] Search and filter the game library
