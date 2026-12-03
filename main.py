@@ -17,10 +17,8 @@ from PySide6.QtWidgets import (
     QFrame,
 )
 
-# Bazowa ścieżka do folderu z obrazkami
 BASE_DIR = Path(__file__).resolve().parent
 IMAGES_DIR = BASE_DIR / "assets" / "images"
-
 
 class BackgroundWidget(QWidget):
     def __init__(self):
@@ -223,26 +221,10 @@ class NotyteWindow(QMainWindow):
         sidebar_layout.addSpacing(15)
         sidebar_layout.addWidget(settings_button)
 
-        # --- Wolna przestrzeń ---
-
         sidebar_layout.addStretch()
 
-        # TODO: Dodaj przycisk Settings na dole
-
-        # --- Nagłówek ---
-
-        # TODO: Dodaj tytuł panelu
-
-        # --- Podtytuł ---
-
-        # TODO: Dodaj podtytuł
-
-        # --- Zawartość ---
-
-        # TODO: Dodaj zawartość panelu
-
         # ==========================================
-        # 5. POŁĄCZENIE LAYOUTÓW
+        # 5. LAYOUT BOUNDING
         # ==========================================
 
         main_layout.addWidget(sidebar)
@@ -250,7 +232,7 @@ class NotyteWindow(QMainWindow):
         main_layout.addWidget(right_panel)
 
         # ==========================================
-        # 6. STYLE
+        # 6. STYLES
         # ==========================================
 
         bg_path = (IMAGES_DIR / "background_image.png").as_posix()
@@ -298,7 +280,7 @@ class NotyteWindow(QMainWindow):
 
 
 # ==========================================
-# 7. URUCHOMIENIE APLIKACJI
+# 7. APP HANDLER
 # ==========================================
 
 if __name__ == "__main__":
